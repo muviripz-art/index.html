@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Sofia</title>
+    <style>
+        body {
+            background-color: #ffe4e1; /* Color Rose/Rosa suave */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 1;
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 { color: #ff4d6d; }
+        p { color: #555; line-height: 1.6; font-size: 1.1em; }
+
+        .btn-robux {
+            background-color: #2ea44f;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+
+        .btn-robux:hover { transform: scale(1.05); }
+
+        #codigo-secreto {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px dashed #2ea44f;
+            color: #2ea44f;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        /* Corazones flotantes */
+        .heart {
+            position: fixed;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            animation: moveHearts 5s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes moveHearts {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>¡Feliz Cumpleaños, Sofia! 🎂</h1>
+        <p>
+            Hoy celebramos tu vida. Quería que supieras lo mucho que te admiro y lo feliz que me hace compartir mis días contigo. 
+            Aunque la distancia intente separarnos, te siento más cerca que a nadie cuando jugamos y reímos juntos.
+        </p>
+        <p>
+            Este detalle lo conseguí con todo mi esfuerzo porque te mereces lo mejor del mundo. <br>
+            <b>¡Disfruta tus 1000 Robux!</b>
+        </p>
+        
+        <button class="btn-robux" onclick="revelarCodigo()">🎁 REVELAR REGALO</button>
+        <div id="codigo-secreto">CÓDIGO: [ESCRIBE-AQUÍ-TU-CÓDIGO]</div>
+        
+        <p style="margin-top: 30px; font-style: italic; font-size: 0.9em;">
+            Con mucho cariño, <br> <b>Joshman</b>
+        </p>
+    </div>
+
+    <script>
+        function revelarCodigo() {
+            document.getElementById('codigo-secreto').style.display = 'block';
+        }
+
+        // Crear corazones aleatorios
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
